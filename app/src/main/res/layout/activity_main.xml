@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0F1B2D"
+    tools:context=".MainActivity">
+
+    <!-- Заголовок приложения -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🌌 Космическое Приключение"
+        android:textSize="24sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="#1E2A3A" />
+
+    <!-- Панель кнопок планет -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#1E2A3A"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btnMercury"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_mercury"
+            android:gravity="center"
+            android:onClick="onMercuryClick"
+            android:text="☿\nМеркурий"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnVenus"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="♀\nВенера"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:background="@drawable/button_venus"
+            android:onClick="onVenusClick" />
+
+        <Button
+            android:id="@+id/btnEarth"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="🌍\nЗемля"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:background="@drawable/button_earth"
+            android:onClick="onEarthClick" />
+
+        <Button
+            android:id="@+id/btnMars"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:text="♂\nМарс"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:background="@drawable/button_mars"
+            android:onClick="onMarsClick" />
+
+    </LinearLayout>
+
+    <!-- Область отображения планеты -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <!-- Меркурий -->
+        <RelativeLayout
+            android:id="@+id/layoutMercury"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/imageMercury"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/mercury"
+                android:contentDescription="Планета Меркурий" />
+
+            <!-- Интерактивные кнопки Меркурия -->
+            <Button
+                android:id="@+id/btnCrater"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="100dp"
+                android:layout_marginLeft="50dp"
+                android:text="🪐 Кратеры"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onCraterClick" />
+
+            <Button
+                android:id="@+id/btnTemperature"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="100dp"
+                android:layout_marginRight="50dp"
+                android:text="🌡️ Температура"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onTemperatureClick" />
+
+            <Button
+                android:id="@+id/btnFacts"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:text="📚 Факты"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onFactsClick" />
+
+        </RelativeLayout>
+
+        <!-- Венера -->
+        <RelativeLayout
+            android:id="@+id/layoutVenus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible">
+
+            <ImageView
+                android:id="@+id/imageVenus"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/venus"
+                android:contentDescription="Планета Венера" />
+
+            <!-- Интерактивные кнопки Венеры -->
+            <Button
+                android:id="@+id/btnVenusAtmosphere"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="100dp"
+                android:layout_marginLeft="50dp"
+                android:text="🌫️ Атмосфера"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onVenusAtmosphereClick" />
+
+            <Button
+                android:id="@+id/btnVenusTemperature"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="100dp"
+                android:layout_marginRight="50dp"
+                android:text="🔥 Жара"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onVenusTemperatureClick" />
+
+            <Button
+                android:id="@+id/btnVenusRotation"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:text="🔄 Вращение"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onVenusRotationClick" />
+
+        </RelativeLayout>
+
+        <!-- Земля -->
+        <RelativeLayout
+            android:id="@+id/layoutEarth"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible">
+
+            <ImageView
+                android:id="@+id/imageEarth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/earth"
+                android:contentDescription="Планета Земля" />
+
+            <!-- Интерактивные кнопки Земли -->
+            <Button
+                android:id="@+id/btnEarthOceans"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="100dp"
+                android:layout_marginLeft="50dp"
+                android:text="🌊 Океаны"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onEarthOceansClick" />
+
+            <Button
+                android:id="@+id/btnEarthMoon"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="100dp"
+                android:layout_marginRight="50dp"
+                android:text="🌙 Луна"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onEarthMoonClick" />
+
+            <Button
+                android:id="@+id/btnEarthLife"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:text="🌿 Жизнь"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onEarthLifeClick" />
+
+        </RelativeLayout>
+
+        <!-- Марс -->
+        <RelativeLayout
+            android:id="@+id/layoutMars"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="invisible">
+
+            <ImageView
+                android:id="@+id/imageMars"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/mars"
+                android:contentDescription="Планета Марс" />
+
+            <!-- Интерактивные кнопки Марса -->
+            <Button
+                android:id="@+id/btnMarsOlympus"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="100dp"
+                android:layout_marginLeft="50dp"
+                android:text="🏔️ Олимп"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onMarsOlympusClick" />
+
+            <Button
+                android:id="@+id/btnMarsRovers"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginBottom="100dp"
+                android:layout_marginRight="50dp"
+                android:text="🤖 Марсоходы"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onMarsRoversClick" />
+
+            <Button
+                android:id="@+id/btnMarsWater"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:text="💧 Вода"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF"
+                android:background="#80000000"
+                android:onClick="onMarsWaterClick" />
+
+        </RelativeLayout>
+
+    </FrameLayout>
+
+    <!-- Нижняя панель информации -->
+    <TextView
+        android:id="@+id/tvPlanetInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Выберите планету для изучения"
+        android:textSize="14sp"
+        android:textColor="#87CEEB"
+        android:gravity="center"
+        android:padding="12dp"
+        android:background="#1E2A3A" />
+
+</LinearLayout>

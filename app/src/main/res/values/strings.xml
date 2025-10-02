@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Space Adventure</string>
+
+    <!-- Кнопки планет -->
+    <string name="button_mercury">Меркурий</string>
+    <string name="button_venus">Венера</string>
+    <string name="button_earth">Земля</string>
+    <string name="button_mars">Марс</string>
+
+    <!-- Факты о планетах -->
+    <string name="mercury_fact">Меркурий - самая маленькая планета!</string>
+    <string name="venus_fact">Венера - самая горячая планета!</string>
+    <string name="earth_fact">Земля - дом для человечества!</string>
+    <string name="mars_fact">Марс - красная планета!</string>
+
+    <!-- Всплывающие подсказки -->
+    <string name="crater_info">Кратеры от метеоритов</string>
+    <string name="temperature_info">Экстремальная температура</string>
+</resources>
